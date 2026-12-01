@@ -1,0 +1,127 @@
+
+
+  
+
+.employee-container {
+    padding: 30px;
+    background: #db0016;
+    min-height: 100vh;
+}
+
+.employee-title {
+    color: #1e293b;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.employee-table-box {
+    background: rgb(116, 2, 2);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow-x: auto;
+}
+
+.employee-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: center;
+}
+
+.employee-table thead th {
+    background: #243b67;
+    color: white;
+    padding: 18px 14px;
+    height: 60px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: none;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.employee-table thead th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.employee-table thead th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+.employee-table tbody tr {
+    height: 65px;
+    transition: 0.2s;
+}
+
+.employee-table tbody tr:nth-child(even) {
+    background: #edf3fa;
+}
+
+.employee-table tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+.employee-table tbody tr:hover {
+    background: #dceafe;
+}
+
+.employee-table tbody td {
+    padding: 15px 12px;
+    font-size: 14px;
+    color: #334155;
+    vertical-align: middle;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.employee-table .employee-name {
+    font-weight: 700;
+    color: #1e40af;
+}
+
+.employee-table .salary {
+    font-weight: 700;
+    color: #15803d;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.active-status {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.inactive-status {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.skill-text {
+    color: #475569;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .employee-container {
+        padding: 15px;
+    }
+
+    .employee-title {
+        font-size: 23px;
+    }
+
+    .employee-table-box {
+        padding: 10px;
+    }
+}
