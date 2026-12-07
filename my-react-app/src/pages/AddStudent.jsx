@@ -1,90 +1,62 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getStudents, saveStudents } from "../utils/storage";
 
-function AddStudent({ addStudent }) {
-
-  const [name, setName] = useState("");
-  const [age, setAge] = useState("");
-  const [department, setDepartment] = useState("");
-
-  const [message, setMessage] = useState("");
-
+export default function AddStudent() {
   const navigate = useNavigate();
+  const [form, setForm] = useState({ name: "", age: "", department: "" });
+
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
-
     e.preventDefault();
-
-    if (!name.trim() || !age || !department.trim()) {
-
-      setMessage("Please fill all fields");
-
-      return;
-    }
-
-    if (Number(age) <= 0) {
-      setMessage("Please enter a valid age");
-      return;
-    }
-
-    addStudent({
-      name: name.trim(),
-      age: Number(age),
-      department: department.trim()
-    });
-
-    setMessage("Student Added Successfully!");
-
-    setTimeout(() => {
-      navigate("/students");
-    }, 1000);
-
+    const list = getStudents();
+    saveStudents([
+      ...list,
+      {
+        id: Date.now(),
+        name: form.name.trim(),
+        age: Number(form.age),
+        department: form.department.trim(),
+      },
+    ]);
+    navigate("/students");
   };
 
   return (
-    <div className="form-container">
-
-      <h1>Add New Student</h1>
-
-      <form onSubmit={handleSubmit}>
-
-        <label>Student Name</label>
-
+    <div className="container mt-4" style={{ maxWidth: 420 }}>
+      <form className="card p-4 shadow-sm" onSubmit={handleSubmit}>
+        <h2>Add Student</h2>
         <input
-          type="text"
-          placeholder="Enter Student Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+          className="form-control mt-3"
+          name="name"
+          placeholder="Name"
+          value={form.name}
+          onChange={handleChange}
+          required
         />
-
-        <label>Age</label>
-
         <input
+          className="form-control mt-3"
           type="number"
-          placeholder="Enter Age"
-          value={age}
-          onChange={(e) => setAge(e.target.value)}
+          name="age"
+          placeholder="Age"
+          min="1"
+          max="100"
+          value={form.age}
+          onChange={handleChange}
+          required
         />
-
-        <label>Department</label>
-
         <input
-          type="text"
-          placeholder="Enter Department"
-          value={department}
-          onChange={(e) => setDepartment(e.target.value)}
+          className="form-control mt-3"
+          name="department"
+          placeholder="Department"
+          value={form.department}
+          onChange={handleChange}
+          required
         />
-
-        <button type="submit">
-          Submit
-        </button>
-
+        <button className="btn btn-primary mt-3">Add Student</button>
       </form>
-
-      {message && <p className="message">{message}</p>}
-
     </div>
   );
 }
-
-export default AddStudent;
